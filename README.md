@@ -131,7 +131,6 @@ docker run -it --rm \
 # ☸️ Kubernetes
 
 
-
 # Apply all manifests
 
 ```bash
