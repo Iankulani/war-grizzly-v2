@@ -128,7 +128,46 @@ docker run -it --rm \
   -p 8080:8080 \
   war-grizzly-v2
 ```
+# ☸️ Kubernetes
 
 
 
+# Apply all manifests
 
+```bash
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/secret.yaml
+kubectl apply -f k8s/pvc.yaml
+kubectl apply -f k8s/serviceaccount.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl apply -f k8s/ingress.yaml
+kubectl apply -f k8s/hpa.yaml
+kubectl apply -f k8s/networkpolicy.yaml
+```
+
+# Check status
+
+```bash
+kubectl get pods -n war-grizzly
+```
+# 🧪 Testing
+
+# Quick tests
+```bash
+python test-commands.py --quick
+```
+
+# Full test suite
+```bash
+python test-commands.py
+```
+# Requirements check
+```bash
+python requirements-check.py
+```
+# Generate report
+```bash
+python requirements-check.py --report
+```
