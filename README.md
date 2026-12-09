@@ -17,6 +17,7 @@ This tool is for **authorized security testing and educational purposes only**.
 Use only on systems you own or have explicit permission to test. 
 The author is not responsible for misuse.
 
+
 ## 📋 Features
 
 - 🎯 **500+ Security Commands** - Nmap, Curl, Wget, Netcat, SSH, Netsh
