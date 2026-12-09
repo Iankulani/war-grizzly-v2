@@ -1,0 +1,34 @@
+war-grizzly-v2/
+├── war_grizzly_v2.py          # Main application
+├── requirements.txt            # Python dependencies
+├── requirements-check.py       # Dependency checker
+├── test-commands.py            # Test suite
+├── install.sh                  # Bash installer
+├── install.bat                 # Windows installer
+├── setup.py                    # Python package setup
+├── Dockerfile                  # Docker (Alpine)
+├── docker-compose.yml          # Docker Compose
+├── .gitlab-ci.yml              # GitLab CI/CD
+├── k8s/                        # Kubernetes manifests
+│   ├── namespace.yaml
+│   ├── configmap.yaml
+│   ├── secret.yaml
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   ├── ingress.yaml
+│   ├── pvc.yaml
+│   ├── hpa.yaml
+│   ├── networkpolicy.yaml
+│   └── serviceaccount.yaml
+├── .war_grizzly_v2/            # Runtime data
+│   ├── config.json
+│   ├── war_grizzly_v2.db
+│   ├── logs/
+│   ├── scans/
+│   ├── payloads/
+│   └── ...
+└── war_grizzly_reports/        # Generated reports
+    ├── pdf_reports/
+    ├── html_reports/
+    ├── json_reports/
+    └── csv_reports/
