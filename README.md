@@ -1,13 +1,26 @@
-# war-grizzly-v2
-War grizzly
-
 # 🐻 WAR-GRIZZLY-V2
 
-![Version](https://img.shields.io/badge/version-2.0.0-orange)
-![Python](https://img.shields.io/badge/python-3.8%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Docker](https://img.shields.io/badge/docker-ready-blue)
-![Kubernetes](https://img.shields.io/badge/kubernetes-ready-blue)
+War grizzly
+
+
+[![GitHub stars](https://img.shields.io/github/stars/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/network)
+[![GitHub watchers](https://img.shields.io/github/watchers/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/watchers)
+[![GitHub contributors](https://img.shields.io/github/contributors/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/graphs/contributors)
+[![GitHub last commit](https://img.shields.io/github/last-commit/Iankulani/war-grizzly-v2?style=for-the-badge&logo=git)](https://github.com/Iankulani/war-grizzly-v2/commits/main)
+[![License](https://img.shields.io/github/license/Iankulani/war-grizzly-v2?style=for-the-badge)](https://github.com/Iankulani/war-grizzly-v2/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/Python-Programming-blue?style=for-the-badge&logo=python&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Docker](https://img.shields.io/badge/Docker-Supported-blue?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-Supported-blue?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Bash](https://img.shields.io/badge/Bash-Scripting-black?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![PowerShell](https://img.shields.io/badge/PowerShell-Supported-blue?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Cybersecurity](https://img.shields.io/badge/Cybersecurity-Penetration%20Testing-purple?style=for-the-badge&logo=hackthebox&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Discord](https://img.shields.io/badge/Discord-Integration-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Telegram](https://img.shields.io/badge/Telegram-Integration-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Slack](https://img.shields.io/badge/Slack-Integration-4A154B?style=for-the-badge&logo=slack&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Google Chat](https://img.shields.io/badge/Google%20Chat-Integration-00AC47?style=for-the-badge&logo=googlechat&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Deployment-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+[![GitLab CI](https://img.shields.io/badge/GitLab%20CI-Pipeline-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
 
 **Author:** Ian Carter Kulani
 
