@@ -1,0 +1,103 @@
+# WAR-GRIZZLY-V1 - Alpine Dockerfile
+# Author: Ian Carter Kulani
+# Version: 1.0.0
+# Note: Alpine uses musl libc, some packages may need special handling
+
+FROM python:3.11-alpine3.19
+
+LABEL maintainer="Ian Carter Kulani"
+LABEL version="1.0.0"
+LABEL description="WAR-GRIZZLY-V1 - Cyber Command Platform (Alpine)"
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Install system dependencies
+RUN apk add --no-cache \
+    # Networking tools
+    iputils \
+    traceroute \
+    netcat-openbsd \
+    curl \
+    wget \
+    bind-tools \
+    net-tools \
+    iproute2 \
+    # Scanning tools
+    nmap \
+    nmap-scripts \
+    # SSH
+    openssh-client \
+    # Build dependencies
+    gcc \
+    g++ \
+    make \
+    musl-dev \
+    libffi-dev \
+    openssl-dev \
+    libpcap-dev \
+    linux-headers \
+    # Python build deps
+    python3-dev \
+    # Other utilities
+    git \
+    vim \
+    less \
+    procps \
+    ca-certificates \
+    tzdata \
+    bash \
+    && rm -rf /var/cache/apk/*
+
+# Create non-root user
+RUN addgroup -S grizzly && adduser -S -G grizzly -h /home/grizzly grizzly
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements first (for better caching)
+COPY requirements.txt .
+
+# Install Python dependencies
+# Note: Some packages may need special handling on Alpine
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir -r requirements.txt || \
+    (echo "Some packages failed to install, trying with fallbacks..." && \
+     pip install --no-cache-dir requests flask flask-cors jinja2 werkzeug && \
+     pip install --no-cache-dir paramiko cryptography && \
+     pip install --no-cache-dir psutil pyyaml python-dotenv)
+
+# Copy application files
+COPY war_grizzly_v1.py .
+COPY requirements-check.py .
+
+# Create necessary directories
+RUN mkdir -p /app/.war_grizzly_v1 \
+             /app/war_grizzly_reports \
+             /app/.war_grizzly_v1/phishing_pages \
+             /app/.war_grizzly_v1/captured_credentials \
+             /app/.war_grizzly_v1/ssh_keys \
+             /app/.war_grizzly_v1/traffic_logs \
+             /app/.war_grizzly_v1/temp \
+             /app/.war_grizzly_v1/web_templates \
+             /app/.war_grizzly_v1/sessions \
+             /app/.war_grizzly_v1/threat_logs \
+             /app/.war_grizzly_v1/network_maps \
+             /app/.war_grizzly_v1/reports && \
+    chown -R grizzly:grizzly /app
+
+# Switch to non-root user
+USER grizzly
+
+# Expose ports
+EXPOSE 8080 8443
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD nc -z localhost 8080 || exit 1
+
+# Default command
+CMD ["python", "war_grizzly_v1.py"]

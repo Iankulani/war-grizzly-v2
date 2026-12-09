@@ -1,0 +1,222 @@
+# WAR-GRIZZLY-V1 - GitLab CI/CD Pipeline
+# Author: Ian Carter Kulani
+# Version: 1.0.0
+
+stages:
+  - validate
+  - test
+  - security
+  - build
+  - docker
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
+  DOCKER_TAG: "$CI_COMMIT_SHORT_SHA"
+  PYTHON_VERSION: "3.11"
+
+# Cache configuration
+cache:
+  paths:
+    - .cache/pip/
+    - venv/
+
+# Base Python job template
+.python-base:
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - python -V
+    - pip install --upgrade pip setuptools wheel
+    - pip install -r requirements.txt
+
+# ============================================
+# STAGE: Validate
+# ============================================
+validate:python:
+  stage: validate
+  extends: .python-base
+  script:
+    - echo "Validating Python syntax..."
+    - python -m py_compile war_grizzly_v1.py requirements-check.py
+    - echo "Python syntax validation passed"
+  rules:
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_MERGE_REQUEST_ID
+
+validate:yaml:
+  stage: validate
+  image: python:${PYTHON_VERSION}-slim
+  script:
+    - pip install pyyaml
+    - echo "Validating YAML files..."
+    - python -c "import yaml; yaml.safe_load(open('.gitlab-ci.yml'))"
+    - echo "YAML validation passed"
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+validate:dockerfile:
+  stage: validate
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - echo "Validating Dockerfiles..."
+    - docker build --check -f Dockerfile . || true
+    - docker build --check -f Dockerfile.alpine . || true
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+# ============================================
+# STAGE: Test
+# ============================================
+test:unit:
+  stage: test
+  extends: .python-base
+  before_script:
+    - pip install pytest pytest-cov pytest-asyncio
+    - pip install -r requirements.txt
+  script:
+    - echo "Running unit tests..."
+    - |
+      if [ -d "tests" ]; then
+        pytest tests/ -v --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml
+      else
+        echo "No tests directory found, skipping..."
+      fi
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    when: always
+  rules:
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_MERGE_REQUEST_ID
+
+test:requirements:
+  stage: test
+  extends: .python-base
+  script:
+    - echo "Checking requirements..."
+    - python requirements-check.py || true
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+# ============================================
+# STAGE: Security
+# ============================================
+security:bandit:
+  stage: security
+  extends: .python-base
+  before_script:
+    - pip install bandit
+  script:
+    - echo "Running Bandit security scan..."
+    - bandit -r . -x ./tests,./venv -f json -o bandit-report.json || true
+    - bandit -r . -x ./tests,./venv || true
+  artifacts:
+    paths:
+      - bandit-report.json
+    when: always
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+security:safety:
+  stage: security
+  extends: .python-base
+  before_script:
+    - pip install safety
+  script:
+    - echo "Checking for vulnerable dependencies..."
+    - safety check --full-report || true
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+# ============================================
+# STAGE: Build
+# ============================================
+build:package:
+  stage: build
+  extends: .python-base
+  before_script:
+    - pip install build
+  script:
+    - echo "Building Python package..."
+    - python -m build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ============================================
+# STAGE: Docker
+# ============================================
+docker:build:
+  stage: docker
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - echo "Building Docker image..."
+    - docker build -t $DOCKER_IMAGE:$DOCKER_TAG -t $DOCKER_IMAGE:latest -f Dockerfile .
+    - docker push $DOCKER_IMAGE:$DOCKER_TAG
+    - docker push $DOCKER_IMAGE:latest
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+docker:build-alpine:
+  stage: docker
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - echo "Building Alpine Docker image..."
+    - docker build -t $DOCKER_IMAGE:alpine-$DOCKER_TAG -t $DOCKER_IMAGE:alpine-latest -f Dockerfile.alpine .
+    - docker push $DOCKER_IMAGE:alpine-$DOCKER_TAG
+    - docker push $DOCKER_IMAGE:alpine-latest
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ============================================
+# STAGE: Deploy
+# ============================================
+deploy:staging:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "Deploying to staging..."
+    - echo "Deployment placeholder - configure for your infrastructure"
+  environment:
+    name: staging
+    url: https://staging.example.com
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  when: manual
+
+deploy:production:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "Deploying to production..."
+    - echo "Deployment placeholder - configure for your infrastructure"
+  environment:
+    name: production
+    url: https://example.com
+  rules:
+    - if: $CI_COMMIT_TAG
+  when: manual

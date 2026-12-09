@@ -1,0 +1,281 @@
+# WAR-GRIZZLY-V1 - Application Requirements Specification
+# Author: Ian Carter Kulani
+# Version: 1.0.0
+
+metadata:
+  name: war-grizzly-v1
+  version: 1.0.0
+  author: Ian Carter Kulani
+  description: Cyber Command Platform
+  license: MIT
+
+system:
+  os:
+    - linux
+    - macos
+    - windows
+  python:
+    minimum: "3.8"
+    recommended: "3.11"
+  architecture:
+    - x86_64
+    - arm64
+  memory:
+    minimum: "512MB"
+    recommended: "2GB"
+  disk:
+    minimum: "100MB"
+    recommended: "1GB"
+
+system_dependencies:
+  linux:
+    debian:
+      - python3
+      - python3-pip
+      - python3-venv
+      - python3-dev
+      - build-essential
+      - libssl-dev
+      - libffi-dev
+      - libpcap-dev
+      - nmap
+      - curl
+      - wget
+      - git
+      - traceroute
+      - netcat-openbsd
+      - dnsutils
+      - net-tools
+    fedora:
+      - python3
+      - python3-pip
+      - python3-devel
+      - gcc
+      - gcc-c++
+      - make
+      - openssl-devel
+      - libffi-devel
+      - libpcap-devel
+      - nmap
+      - curl
+      - wget
+      - git
+    arch:
+      - python
+      - python-pip
+      - base-devel
+      - openssl
+      - libffi
+      - libpcap
+      - nmap
+      - curl
+      - wget
+      - git
+  macos:
+    - python3
+    - openssl
+    - libpcap
+    - nmap
+    - curl
+    - wget
+    - git
+  windows:
+    - python3
+    - nmap
+    - curl
+    - openssh
+
+python_requirements:
+  core:
+    - name: requests
+      version: ">=2.31.0"
+      required: true
+    - name: urllib3
+      version: ">=2.0.0"
+      required: true
+    - name: certifi
+      version: ">=2023.0.0"
+      required: true
+    
+  web:
+    - name: Flask
+      version: ">=3.0.0"
+      required: true
+    - name: Flask-SocketIO
+      version: ">=5.3.0"
+      required: true
+    - name: Flask-CORS
+      version: ">=4.0.0"
+      required: true
+    - name: Werkzeug
+      version: ">=3.0.0"
+      required: true
+    - name: Jinja2
+      version: ">=3.1.0"
+      required: true
+    
+  networking:
+    - name: paramiko
+      version: ">=3.4.0"
+      required: true
+    - name: scapy
+      version: ">=2.5.0"
+      required: false
+    - name: dnspython
+      version: ">=2.4.0"
+      required: false
+    - name: whois
+      version: ">=0.9.27"
+      required: false
+    - name: netaddr
+      version: ">=0.9.0"
+      required: false
+    - name: cryptography
+      version: ">=41.0.0"
+      required: true
+    
+  system:
+    - name: psutil
+      version: ">=5.9.0"
+      required: true
+    - name: pyyaml
+      version: ">=6.0.0"
+      required: true
+    - name: python-dotenv
+      version: ">=1.0.0"
+      required: true
+    
+  data:
+    - name: pandas
+      version: ">=2.0.0"
+      required: false
+    - name: numpy
+      version: ">=1.24.0"
+      required: false
+    
+  visualization:
+    - name: matplotlib
+      version: ">=3.7.0"
+      required: false
+    - name: seaborn
+      version: ">=0.12.0"
+      required: false
+    
+  pdf:
+    - name: reportlab
+      version: ">=4.0.0"
+      required: false
+    
+  scraping:
+    - name: beautifulsoup4
+      version: ">=4.12.0"
+      required: false
+    - name: lxml
+      version: ">=4.9.0"
+      required: false
+    
+  qr:
+    - name: qrcode
+      version: ">=7.4.0"
+      required: false
+    - name: pillow
+      version: ">=10.0.0"
+      required: false
+    
+  bot:
+    - name: discord.py
+      version: ">=2.3.0"
+      required: false
+    - name: python-telegram-bot
+      version: ">=20.0"
+      required: false
+    - name: slack-sdk
+      version: ">=3.23.0"
+      required: false
+    
+  google:
+    - name: google-auth
+      version: ">=2.23.0"
+      required: false
+    - name: google-api-python-client
+      version: ">=2.100.0"
+      required: false
+    
+  selenium:
+    - name: selenium
+      version: ">=4.15.0"
+      required: false
+    - name: webdriver-manager
+      version: ">=4.0.0"
+      required: false
+    
+  database:
+    - name: sqlalchemy
+      version: ">=2.0.0"
+      required: false
+    
+  logging:
+    - name: colorlog
+      version: ">=6.7.0"
+      required: false
+
+ports:
+  - port: 8080
+    protocol: tcp
+    description: Web Dashboard
+  - port: 8443
+    protocol: tcp
+    description: Web Dashboard HTTPS
+  - port: 8081
+    protocol: tcp
+    description: Phishing Server (optional)
+
+environment_variables:
+  required:
+    - name: VERSION
+      default: "1.0.0"
+      description: Application version
+    - name: LOG_LEVEL
+      default: "INFO"
+      description: Logging level
+  optional:
+    - name: DEBUG
+      default: "false"
+      description: Debug mode
+    - name: WEB_HOST
+      default: "127.0.0.1"
+      description: Web server bind address
+    - name: WEB_PORT
+      default: "8080"
+      description: Web server port
+    - name: DATABASE_PATH
+      default: ".war_grizzly_v1/war_grizzly_v1.db"
+      description: Database file path
+
+directories:
+  - path: .war_grizzly_v1
+    description: Main data directory
+  - path: .war_grizzly_v1/phishing_pages
+    description: Phishing page templates
+  - path: .war_grizzly_v1/captured_credentials
+    description: Captured credential storage
+  - path: .war_grizzly_v1/ssh_keys
+    description: SSH key storage
+  - path: .war_grizzly_v1/traffic_logs
+    description: Traffic generation logs
+  - path: .war_grizzly_v1/temp
+    description: Temporary files
+  - path: .war_grizzly_v1/web_templates
+    description: Web UI templates
+  - path: .war_grizzly_v1/sessions
+    description: Session data
+  - path: .war_grizzly_v1/threat_logs
+    description: Threat detection logs
+  - path: .war_grizzly_v1/network_maps
+    description: Network topology maps
+  - path: .war_grizzly_v1/reports
+    description: Generated reports
+  - path: war_grizzly_reports
+    description: Report output directory
+  - path: war_grizzly_reports/scans
+    description: Scan results
