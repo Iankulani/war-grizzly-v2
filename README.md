@@ -98,16 +98,36 @@ python war_grizzly_v2.py
 
 # System Dependencies
 
-nmap - Network scanning
-curl - HTTP requests
-wget - File downloads
-netcat - Network connections
-traceroute - Path tracing
-dnsutils - DNS queries
-whois - WHOIS lookups
-openssh-client - SSH
+* nmap - Network scanning
 
+* curl - HTTP requests
+ 
+* wget - File downloads
+ 
+* netcat - Network connections
+ 
+* traceroute - Path tracing
+ 
+* dnsutils - DNS queries
+ 
+* whois - WHOIS lookups
+ 
+* openssh-client - SSH
 
+# 🐳 Docker
+
+# Build
+```bash
+docker build -t war-grizzly-v2 .
+```
+
+# Run
+```bash
+docker run -it --rm \
+  -v $(pwd)/data:/app/.war_grizzly_v2 \
+  -p 8080:8080 \
+  war-grizzly-v2
+```
 
 
 
