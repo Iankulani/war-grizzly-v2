@@ -38,12 +38,77 @@ The author is not responsible for misuse.
 
 ```bash
 docker-compose up -d
+```
 
 
+# Option 2: Bash (Linux/macOS)
 
-
-
+```bash
 chmod +x install.sh
 ./install.sh
 source venv/bin/activate
 python3 war_grizzly_v2.py
+```
+# Option 3: Windows
+
+```bash
+install.bat
+python war_grizzly_v2.py
+````
+# Option 4: Manual
+
+# Clone repository
+```bash
+git clone https://github.com/iancarterkulani/war-grizzly-v2.git
+cd war-grizzly-v2
+```
+# Create virtual environment
+```bash
+python3 -m venv venv
+source venv/bin/activate  # Linux/macOS
+# venv\Scripts\activate  # Windows
+```
+
+# Install dependencies
+```bash
+pip install -r requirements.txt
+```
+# Check requirements
+```bash
+python requirements-check.py
+```
+# Run tests
+```bash
+python test-commands.py
+```
+# Run
+```bash
+python war_grizzly_v2.py
+```
+
+
+# 📦 Requirements
+* Python 3.8+
+
+* 2GB+ RAM
+
+* 1GB+ disk space
+
+* Linux, macOS, or Windows (WSL recommended)
+
+# System Dependencies
+
+nmap - Network scanning
+curl - HTTP requests
+wget - File downloads
+netcat - Network connections
+traceroute - Path tracing
+dnsutils - DNS queries
+whois - WHOIS lookups
+openssh-client - SSH
+
+
+
+
+
+
