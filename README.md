@@ -193,3 +193,4 @@ python requirements-check.py --report
 ```
 
 # Star History
+[![Star History Chart](https://api.star-history.com/svg?repos=Iankulani/blue-bear-v1,Iankulani/red-bullfrog,Iankulani/war-grizzly-v2&type=Date)](https://star-history.com/#Iankulani/blue-bear-v1&Iankulani/red-bullfrog&Iankulani/war-grizzly-v2&Date)
