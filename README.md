@@ -1,12 +1,8 @@
 # 🐻 WAR-GRIZZLY-V2
 
-War grizzly
-
 <div align="center">
 
 <img width="360" height="360" alt="3223f7b9-c231-465a-85e9-01aa6b5c03f7" src="https://github.com/user-attachments/assets/7f4bf229-8c61-4b58-948e-76ccf636415d" />
-
-
 
 [![GitHub stars](https://img.shields.io/github/stars/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/Iankulani/war-grizzly-v2?style=for-the-badge&logo=github)](https://github.com/Iankulani/war-grizzly-v2/network)
