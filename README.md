@@ -2,6 +2,8 @@
 
 War grizzly
 
+<div align="center">
+
 <img width="360" height="360" alt="3223f7b9-c231-465a-85e9-01aa6b5c03f7" src="https://github.com/user-attachments/assets/7f4bf229-8c61-4b58-948e-76ccf636415d" />
 
 
@@ -24,6 +26,8 @@ War grizzly
 [![Google Chat](https://img.shields.io/badge/Google%20Chat-Integration-00AC47?style=for-the-badge&logo=googlechat&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-Deployment-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
 [![GitLab CI](https://img.shields.io/badge/GitLab%20CI-Pipeline-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](https://github.com/Iankulani/war-grizzly-v2)
+
+</div>
 
 **Author:** Ian Carter Kulani
 
